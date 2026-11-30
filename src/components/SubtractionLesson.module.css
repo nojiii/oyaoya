@@ -1,0 +1,207 @@
+﻿/* 引き算の台本だけを調整。共通のスライド・進捗・操作はそのまま使う。 */
+.flow {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.flow [data-slide] {
+  gap: 14px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.flow [data-slide] > div:first-child {
+  min-height: 176px;
+  padding: 16px;
+  border-radius: 20px;
+}
+.flow [data-slide] > div:first-child[data-fullscreen] {
+  padding-top: 48px;
+}
+.flow [data-slide] > div:first-child > svg {
+  width: 100%;
+  height: 112px;
+}
+.flow [data-slide] > h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--teach-text);
+}
+.mascot {
+  width: 120px;
+  height: 120px;
+}
+.flow .parent > details[data-collapsible] {
+  margin: 0;
+  border-radius: 16px;
+  background: var(--teach-soft);
+  color: var(--teach-text);
+}
+.flow .parent > details[data-collapsible] > summary {
+  padding: 10px 14px;
+}
+.flow .parent > details[data-collapsible] > summary h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.parent > details > summary h3::before {
+  content: '💡';
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+}
+.parent > details > summary > span {
+  display: none;
+}
+.flow .parent > details[data-collapsible] > div {
+  padding: 0 14px 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--teach-text);
+}
+.speech {
+  min-width: 0;
+}
+.speech h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--teach-muted);
+}
+.speech h3 svg,
+.wait svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.speechRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.face {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin-top: 6px;
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff8ee;
+  color: var(--color-text);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: -7px;
+  border-block: 6px solid transparent;
+  border-right: 8px solid #fff8ee;
+}
+.wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--color-accent-soft);
+  color: #713714;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.responses,
+.endActions {
+  display: grid;
+  gap: 10px;
+}
+.responses {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flow :is(.responses button, .reveal, .secondary) {
+  min-height: 52px;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.responses button,
+.secondary {
+  background: var(--teach-soft);
+  color: var(--teach-text);
+}
+.responses button[aria-pressed='true'],
+.reveal {
+  background: var(--teach-text);
+  color: var(--color-accent);
+}
+.responses button[aria-pressed='true'] {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+.flow button:focus-visible,
+.hints summary:focus-visible {
+  outline: 3px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+.flow button:active {
+  transform: scale(0.98);
+}
+.hints {
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--teach-soft);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hints summary {
+  min-height: 48px;
+  padding-block: 12px;
+  cursor: pointer;
+}
+.hints ul {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--teach-muted);
+}
+.confirmation,
+.checkCounters {
+  min-width: 0;
+}
+@media (max-width: 359px) {
+  .bubble {
+    padding: 12px;
+    font-size: 19px;
+  }
+  .speechRow {
+    gap: 8px;
+  }
+  .face {
+    width: 34px;
+    height: 34px;
+  }
+}

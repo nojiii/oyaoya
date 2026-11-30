@@ -43,6 +43,10 @@ export function LessonSlides({
   canNext,
   onNext,
   onBack,
+  className,
+  showGuide = true,
+  onSelectPage,
+  pageSelectionDisabled = false,
 }: {
   // 読み上げで伝える、台本の名前（例: 足し算の台本）
   label: string
@@ -52,10 +56,14 @@ export function LessonSlides({
   canNext: boolean
   onNext: () => void
   onBack: () => void
+  className?: string
+  showGuide?: boolean
+  onSelectPage?: (id: string) => void
+  pageSelectionDisabled?: boolean
 }) {
   const index = slides.findIndex((slide) => slide.id === currentId)
   // 使い方のページ。台本を最初のページから始めるときだけ、最初のページの前に置く
-  const guide = useScriptGuide(true, index === 0)
+  const guide = useScriptGuide(true, showGuide && index === 0)
   // 並べるページ（使い方のページを置くときは、その分だけ後ろへずれる）と、今のページの位置
   const pages: LessonSlide[] = guide.present
     ? [{ id: GUIDE_ID, title: GUIDE_TITLE, content: null }, ...slides]
@@ -86,6 +94,27 @@ export function LessonSlides({
   // 枠が今のページの高さのままだと、長い隣のページは下が切れて見え、送り終えた瞬間に伸びる。
   // 送っている間だけ、前後のページの高い方まで枠を広げておく
   const [reach, setReach] = useState<number | null>(null)
+  const progressPointer = useRef<number | null>(null)
+  const progressClickedAt = useRef(-Infinity)
+  const selectPage = (id: string) => {
+    if (!onSelectPage || sliding.current || id === currentId) return
+    setDragX(0)
+    setReach(null)
+    onSelectPage(id)
+    window.scrollTo(0, 0)
+  }
+  const selectProgressPosition = (element: HTMLDivElement, x: number) => {
+    const rect = element.getBoundingClientRect()
+    if (rect.width <= 0) return
+    const target = Math.max(
+      0,
+      Math.min(
+        slides.length - 1,
+        Math.floor(((x - rect.left) / rect.width) * slides.length),
+      ),
+    )
+    selectPage(slides[target].id)
+  }
   const measureReach = () => {
     const near = [...(track.current?.children ?? [])].slice(
       Math.max(0, position - 1),
@@ -209,7 +238,7 @@ export function LessonSlides({
     // スワイプは、台本の枠の中だけでなく、画面の左右の余白・進み具合・「次」のボタン・その下の空きからも受ける。
     // 親指は画面の端や下のほうから動かし始めることが多いため
     <div
-      className={styles.swipeArea}
+      className={`${styles.swipeArea} ${className ?? ''}`}
       ref={swipeArea}
       onPointerDown={(event) => {
         if (!event.isPrimary || event.button !== 0 || sliding.current) return
@@ -286,17 +315,83 @@ export function LessonSlides({
     >
       <div
         className={styles.pageDots}
-        role="img"
+        role={onSelectPage ? 'navigation' : 'img'}
+        data-interactive={onSelectPage ? true : undefined}
         aria-label={`台本の進み具合 ${pageLabel}`}
+        onPointerDown={(event) => {
+          if (!onSelectPage) return
+          event.stopPropagation()
+          if (
+            pageSelectionDisabled ||
+            sliding.current ||
+            !event.isPrimary ||
+            event.button !== 0
+          )
+            return
+          event.preventDefault()
+          progressPointer.current = event.pointerId
+          event.currentTarget.setPointerCapture(event.pointerId)
+          selectProgressPosition(event.currentTarget, event.clientX)
+        }}
+        onPointerMove={(event) => {
+          if (!onSelectPage) return
+          event.stopPropagation()
+          if (progressPointer.current === event.pointerId)
+            selectProgressPosition(event.currentTarget, event.clientX)
+        }}
+        onPointerUp={(event) => {
+          if (!onSelectPage) return
+          event.stopPropagation()
+          if (progressPointer.current !== event.pointerId) return
+          selectProgressPosition(event.currentTarget, event.clientX)
+          progressPointer.current = null
+          progressClickedAt.current = event.timeStamp
+        }}
+        onPointerCancel={() => {
+          progressPointer.current = null
+        }}
+        onLostPointerCapture={(event) => {
+          if (event.target === event.currentTarget)
+            progressPointer.current = null
+        }}
+        onClickCapture={(event) => {
+          // 指を離した後のクリックで、触り始めたページへ戻らないようにする。
+          if (
+            onSelectPage &&
+            event.timeStamp - progressClickedAt.current < 400
+          ) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+        }}
       >
         {guide.present && <span aria-hidden="true" data-guide data-done />}
-        {slides.map((slide, i) => (
-          <span
-            key={slide.id}
-            aria-hidden="true"
-            data-done={!guide.showing && i <= index}
-          />
-        ))}
+        {slides.map((slide, i) =>
+          onSelectPage ? (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`${i + 1}ページ：${slide.title}`}
+              aria-current={!guide.showing && i === index ? 'step' : undefined}
+              disabled={pageSelectionDisabled && i !== index}
+              title={slide.title}
+              onClick={() => {
+                selectPage(slide.id)
+              }}
+            >
+              <span
+                aria-hidden="true"
+                data-done={!guide.showing && i <= index}
+              />
+            </button>
+          ) : (
+            <span
+              key={slide.id}
+              aria-hidden="true"
+              data-done={!guide.showing && i <= index}
+            />
+          ),
+        )}
       </div>
       <p className={styles.srOnly} aria-live="polite">
         {pageLabel}
@@ -329,7 +424,7 @@ export function LessonSlides({
             // 指で動かしている間と、送っている間は、となりのページを薄くしない
             data-moving={dragging || navigating}
             style={{
-              transform: `translateX(${dragX}px)`,
+              transform: dragX === 0 ? 'none' : `translateX(${dragX}px)`,
               minHeight: reach ?? undefined,
             }}
             // 送らずに元の位置へ戻り終えたら、枠を今のページの高さに戻す
@@ -350,7 +445,10 @@ export function LessonSlides({
                 aria-hidden={i !== position}
                 inert={i !== position}
                 style={{
-                  transform: `translateX(calc(${(i - position) * 100}% + ${(i - position) * 12}px))`,
+                  transform:
+                    i === position
+                      ? 'none'
+                      : `translateX(calc(${(i - position) * 100}% + ${(i - position) * 12}px))`,
                 }}
               >
                 {slide.id === GUIDE_ID ? (

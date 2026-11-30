@@ -168,6 +168,7 @@ function PrepareView({
   // 「終わる」の幕が縮んでいく先
   startButton?: Ref<HTMLButtonElement>
 }) {
+  const compactSubtraction = counters?.mode === 'sub'
   const symbol =
     counters?.mode === 'times'
       ? '×'
@@ -180,7 +181,9 @@ function PrepareView({
       : `${counters.a}${symbol}${counters.b}を、おはじきを使って一緒に考えます。`
     : prepare.goal
   return (
-    <div className={styles.prepare}>
+    <div
+      className={`${styles.prepare} ${compactSubtraction ? styles.subtractionPrepare : ''}`}
+    >
       {/* ステージ：今日の問題の図を大きく出し、その下で数を変えられるようにする */}
       <div className={styles.stage}>
         {picture == null && editor == null ? (
@@ -195,18 +198,56 @@ function PrepareView({
 
       {/* 大事なこと：大きく太く */}
       <header className={styles.prepareHeading}>
-        <h2 className={styles.prepareTitle}>この学習でやること</h2>
-        <p className={styles.learning}>{learning}</p>
+        {compactSubtraction ? (
+          <>
+            <h2 className={styles.learning}>おはじきで引き算をまなぼう</h2>
+            <p className={styles.learningDescription}>{learning}</p>
+          </>
+        ) : (
+          <>
+            <h2 className={styles.prepareTitle}>この学習でやること</h2>
+            <p className={styles.learning}>{learning}</p>
+          </>
+        )}
       </header>
       {/* 始める前に手もとにそろえるもの */}
       <section className={styles.prepareHeading}>
         <h2 className={styles.prepareTitle}>用意するもの</h2>
         {/* list-style をなくすと、Safari の読み上げでリストと伝わらなくなるため、role で補う */}
-        <ul className={styles.materials} role="list">
-          {prepare.materials.map((material) => (
-            <li key={material}>{material}</li>
-          ))}
-        </ul>
+        {compactSubtraction ? (
+          <div className={styles.materialCard}>
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="10" cy="11" r="6" fill="currentColor" />
+              <circle
+                cx="22"
+                cy="21"
+                r="6"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <path
+                d="M4 24h8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div>
+              <p className={styles.materialName}>
+                おはじき・ブロック {counters.a}個
+              </p>
+              <p className={styles.materialNote}>
+                アプリ内のおはじきでも代用できます。
+              </p>
+            </div>
+          </div>
+        ) : (
+          <ul className={styles.materials} role="list">
+            {prepare.materials.map((material) => (
+              <li key={material}>{material}</li>
+            ))}
+          </ul>
+        )}
       </section>
       {/* 台本の流れ：番号つきのステップを縦に並べ、線でつなぐ */}
       <section className={styles.prepareHeading}>
@@ -537,7 +578,9 @@ export function TeachingScript({
     const offset = panel - activePanel
     return {
       transform:
-        'translateX(calc(' + offset * 100 + '% + ' + offset * 12 + 'px))',
+        offset === 0
+          ? 'none'
+          : 'translateX(calc(' + offset * 100 + '% + ' + offset * 12 + 'px))',
     }
   }
   // refocus は、ページの中のボタン（「次」・「はじめる」）で送るとき。
@@ -824,7 +867,9 @@ export function TeachingScript({
             data-dragging={dragging}
             // 指で動かしている間と、送っている間は、となりのページを薄くしない
             data-moving={dragging || moving}
-            style={{ transform: `translateX(${dragX}px)` }}
+            style={{
+              transform: dragX === 0 ? 'none' : `translateX(${dragX}px)`,
+            }}
           >
             {guide.present && (
               <div

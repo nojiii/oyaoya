@@ -104,13 +104,13 @@ test('「わかる」 is hidden while the numbers need fixing, and on scripts wi
   )
 })
 
-test('scripts without pages (subtraction) have no 「わかる」', async () => {
+test('subtraction can start from its independent check problem with 「わかる」', async () => {
   renderLesson({ mode: 'sub', initial: [5, 2] })
   await screen.findByRole('button', { name: '台本をはじめる' })
-  assert.equal(
-    screen.queryByRole('button', { name: 'わかる（たしかめ問題へ）' }),
-    null,
+  fireEvent.click(
+    screen.getByRole('button', { name: 'わかる（たしかめ問題へ）' }),
   )
+  assert.equal(activeSlide().getAttribute('data-slide'), 'check')
 })
 
 // 数える単元と、見本（新しい問題のコピー元）にも「わかる」を置く
