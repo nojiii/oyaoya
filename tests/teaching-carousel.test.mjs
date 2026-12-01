@@ -59,7 +59,7 @@ test('the carousel follows horizontal swipes, but not taps on a preview, vertica
   assert.deepEqual(captured, [])
   fireEvent.pointerMove(carousel, pointer(7, 20, 80))
   assert.equal(track.dataset.dragging, 'false')
-  assert.equal(track.style.transform, 'translateX(0px)')
+  assert.equal(track.style.transform, 'none')
   fireEvent.pointerUp(carousel, pointer(7, 20, 80))
 
   // 見本の外を押すと捕まえるが、指を動かすまではドラッグにしない
@@ -79,14 +79,14 @@ test('the carousel follows horizontal swipes, but not taps on a preview, vertica
   fireEvent.pointerMove(carousel, pointer(7, -500, 120))
   assert.equal(track.style.transform, 'translateX(-308px)')
   fireEvent.pointerCancel(carousel, pointer(7, -500, 120))
-  assert.equal(track.style.transform, 'translateX(0px)')
+  assert.equal(track.style.transform, 'none')
 
   // 縦に動かし始めたら、あとで横に動いてもスクロールのまま
   fireEvent.pointerDown(carousel, pointer(8, 120, 80))
   fireEvent.pointerMove(carousel, pointer(8, 122, 100))
   fireEvent.pointerMove(carousel, pointer(8, 20, 110))
   assert.equal(track.dataset.dragging, 'false')
-  assert.equal(track.style.transform, 'translateX(0px)')
+  assert.equal(track.style.transform, 'none')
   fireEvent.pointerUp(carousel, pointer(8, 20, 110))
 
   // 次のページへ送っている間は、新しく押しても捕まえない

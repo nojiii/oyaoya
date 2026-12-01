@@ -2,7 +2,13 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { ArithmeticLesson } from '../src/components/ArithmeticLesson.tsx'
 import { CountingLesson } from '../src/components/CountingLesson.tsx'
@@ -14,7 +20,7 @@ import {
 import {
   subtractionCheck,
   subtractionStorageKey,
-} from '../src/components/subtractionFlowState.ts'
+} from '../src/components/SubtractionFlow.tsx'
 import { stub } from './domStubs.mjs'
 
 function renderLesson(props, component = ArithmeticLesson) {
@@ -108,15 +114,17 @@ test('「わかる」 is hidden while the numbers need fixing, and on scripts wi
   )
 })
 
-test('「わかる」 starts the subtraction script at the check problem, and 「解説にもどる」 goes back to reading the problem', async () => {
+test('「わかる」 starts the subtraction script at the check problem, and 「もう一度おはじきで学ぶ」 goes back to choosing the method', async () => {
   renderLesson({ mode: 'sub', initial: [7, 3] })
   fireEvent.click(
     await screen.findByRole('button', { name: 'わかる（たしかめ問題へ）' }),
   )
+  // 解説をとばして、ちがう数の問題をひとりで解くページから
   const [c, d] = subtractionCheck(7, 3)
   assert.equal(activeSlide().getAttribute('data-slide'), 'check')
-  assert.ok(activeSlide().textContent.includes(`${c}ひく${d}は、いくつかな？`))
-  assert.ok(!activeSlide().textContent.includes('さっきと同じように'))
+  assert.ok(
+    activeSlide().textContent.includes(`こんどは、${c}から${d}を引くよ`),
+  )
   assert.ok(screen.getByText('1 / 2ページ'))
   const savedSub = () =>
     JSON.parse(sessionStorage.getItem(subtractionStorageKey('/lesson', 7, 3)))
@@ -124,22 +132,48 @@ test('「わかる」 starts the subtraction script at the check problem, and �
     route: null,
     page: 'check',
     appComplete: false,
+    answerShown: false,
     checkOnly: true,
   })
-  fireEvent.click(screen.getByRole('button', { name: '解説にもどる' }))
-  assert.equal(activeSlide().getAttribute('data-slide'), 'read')
+
+  // 答えを確かめてから、考え方を聞くページへ
+  fireEvent.click(
+    within(activeSlide()).getByRole('button', { name: '答えを確認する' }),
+  )
+  fireEvent.click(
+    screen.getByRole('button', { name: '次のページ', exact: true }),
+  )
+  await waitFor(() =>
+    assert.equal(activeSlide().getAttribute('data-slide'), 'explain'),
+  )
+
+  // わかっていなかったら、方法を選ぶところから解説を受ける
+  fireEvent.click(
+    within(activeSlide()).getByRole('button', {
+      name: 'もう一度おはじきで学ぶ',
+    }),
+  )
+  await waitFor(() =>
+    assert.equal(activeSlide().getAttribute('data-slide'), 'choose'),
+  )
   assert.equal(savedSub().checkOnly, false)
-  assert.equal(savedSub().page, 'read')
+  assert.equal(savedSub().page, 'choose')
 })
 
 test('「台本をはじめる」 starts subtraction from the first page even after leaving the script in the middle', async () => {
   sessionStorage.setItem(
     subtractionStorageKey('/lesson', 7, 3),
-    JSON.stringify({ route: 'physical', page: 'count', appComplete: false }),
+    JSON.stringify({
+      route: 'physical',
+      page: 'count',
+      appComplete: false,
+      answerShown: false,
+      checkOnly: false,
+    }),
   )
   renderLesson({ mode: 'sub', initial: [7, 3] })
   fireEvent.click(await screen.findByRole('button', { name: '台本をはじめる' }))
-  assert.equal(activeSlide().getAttribute('data-slide'), 'read')
+  assert.equal(activeSlide().getAttribute('data-slide'), 'choose')
 })
 
 test('scripts without pages (subtraction with borrowing) have no 「わかる」', async () => {
