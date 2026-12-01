@@ -257,7 +257,7 @@ export function ArithmeticLesson({
           : undefined
       }
       editor={renderEditor()}
-      // たし算（ページを分けた台本）では、「わかる」で、たしかめの問題から始められる
+      // たし算・引き算（ページを分けた台本）では、「わかる」で、たしかめの問題から始められる
       skipToCheck={pagedFlow}
       // 範囲外の数を入れたままでは、台本へ進まない。押されたら、警告まで画面を動かして見せ直す
       startBlocked={error !== ''}
@@ -306,7 +306,9 @@ export function ArithmeticLesson({
         point:
           mode === 'carry'
             ? `まず${a}を10にします。${b}を${10 - a}と${b - (10 - a)}に分けると考えやすくなります。`
-            : 'おはじきを一緒に動かして、数がどう変わるかを確かめます。',
+            : subtractionFlow
+              ? '引く数だけ取り、残ったものだけを数えます。取ったものは離して置き、残りと区別しましょう。'
+              : 'おはじきを一緒に動かして、数がどう変わるかを確かめます。',
       }}
       question={{
         say: question,
