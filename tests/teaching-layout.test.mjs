@@ -110,11 +110,7 @@ test('every published script has teaching points, reading labels and only suppor
             assert.ok(!slide.includes('\\n'), `${id}/${name}: no literal \\n`)
           }
         }
-        if (
-          id === 'addition-within-10' ||
-          id === 'addition-making-ten' ||
-          id === 'subtraction-within-10'
-        ) {
+        if (id === 'addition-within-10' || id === 'addition-making-ten') {
           assert.match(html, /data-slide="read" data-active="true"/)
           assert.ok(html.includes('まずは問題を読んでみましょう'))
           assert.ok(html.includes('実物のおはじきを使う'))
@@ -124,6 +120,15 @@ test('every published script has teaching points, reading labels and only suppor
           assert.ok(!html.includes('aria-label="最初の数"'))
           assert.ok(html.includes('台本の進み具合'))
           assert.ok(!html.includes('おはじきの案内'))
+          continue
+        }
+        if (id === 'subtraction-within-10') {
+          assert.match(html, /data-slide="choose" data-active="true"/)
+          assert.ok(html.includes('実物のおはじきを使う'))
+          assert.ok(html.includes('アプリのおはじきを使う'))
+          assert.ok(html.includes('まずは問題を出しましょう'))
+          assert.ok(!html.includes('aria-label="最初の数"'))
+          assert.ok(html.includes('台本の進み具合'))
           continue
         }
         if (id === 'counting') {

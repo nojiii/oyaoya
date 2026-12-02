@@ -1,148 +1,140 @@
 import type { FlowStatus } from './TeachingScript'
 
-export type SubtractionRoute = 'physical' | 'app'
 export type SubtractionPage =
-  | 'read'
   | 'choose'
+  | 'read'
   | 'prepare'
-  | 'remove'
-  | 'count'
+  | 'combine'
   | 'app'
-  | 'answer'
-  | 'more'
+  | 'count'
   | 'explain'
   | 'check'
-  | 'checkAnswer'
 export interface SubtractionProgress {
-  route: SubtractionRoute | null
+  route: 'physical' | 'app' | null
   page: SubtractionPage
   appComplete: boolean
-  // 準備の画面の「わかる」で、解説をとばして、たしかめの問題（ひとりで解く）から始めたか
+  answerShown: boolean
   checkOnly: boolean
 }
 export type SubtractionAction =
-  // review は、たしかめの問題が解けなかったときに、解説（問題を読むページ）へ戻る
-  | { type: 'next' | 'back' | 'review' }
-  | { type: 'choose'; route: SubtractionRoute }
+  | { type: 'next' | 'back' | 'restart' | 'review' | 'reveal' }
+  | { type: 'choose'; route: 'physical' | 'app' }
+  | { type: 'jump'; page: SubtractionPage }
   | { type: 'app-status'; complete: boolean }
 
 export const initialSubtractionProgress: SubtractionProgress = {
   route: null,
-  page: 'read',
+  page: 'choose',
   appComplete: false,
+  answerShown: false,
   checkOnly: false,
 }
-// 準備の画面の「わかる」で始めるときの進み具合。方法は選ばずに、ひとりで解くページから
 export const checkOnlySubtractionProgress: SubtractionProgress = {
-  route: null,
+  ...initialSubtractionProgress,
   page: 'check',
-  appComplete: false,
   checkOnly: true,
 }
-// checkOnly は、準備の画面の「わかる」で始めたとき。解説をとばして、ひとりで解く → 答えを確かめる、だけにする
+
 export function subtractionPages(
-  route: SubtractionRoute | null,
-  checkOnly = false,
+  state: SubtractionProgress,
 ): SubtractionPage[] {
-  if (checkOnly) return ['check', 'checkAnswer']
-  const end: SubtractionPage[] = [
-    'answer',
-    'more',
+  if (state.checkOnly) return ['check', 'explain']
+  if (!state.route) return ['choose', 'read']
+  return [
+    'choose',
+    'read',
+    'prepare',
+    ...(state.route === 'app' ? ['app' as const] : ['combine' as const]),
+    'count',
     'explain',
-    'check',
-    'checkAnswer',
   ]
-  if (route === 'physical')
-    return ['read', 'choose', 'prepare', 'remove', 'count', ...end]
-  if (route === 'app') return ['read', 'choose', 'app', ...end]
-  return ['read', 'choose']
 }
+
 export function canAdvanceSubtraction(state: SubtractionProgress) {
   if (state.page === 'choose') return state.route !== null
-  return (
-    state.page !== 'checkAnswer' && (state.page !== 'app' || state.appComplete)
-  )
+  if (state.page === 'app') return state.appComplete
+  if (state.page === 'check') return state.answerShown
+  return state.page !== 'explain'
 }
+
 export function advanceSubtraction(
   state: SubtractionProgress,
   action: SubtractionAction,
 ): SubtractionProgress {
-  if (action.type === 'choose')
-    return state.page === 'choose'
-      ? {
-          route: action.route,
-          page: 'choose',
-          appComplete: false,
-          checkOnly: false,
-        }
-      : state
-  if (action.type === 'app-status')
-    return state.page === 'app' && state.appComplete !== action.complete
-      ? { ...state, appComplete: action.complete }
-      : state
-  // たしかめのページからだけ戻る。選んだ方法は残すので、方法を選ぶページは選んだ状態で出る
-  // （「わかる」で始めたときは、まだ選んでいないので、選ぶところから）
-  if (action.type === 'review')
-    return state.page === 'check' || state.page === 'checkAnswer'
-      ? {
-          route: state.route,
-          page: 'read',
-          appComplete: false,
-          checkOnly: false,
-        }
-      : state
-  if (action.type === 'next' && !canAdvanceSubtraction(state)) return state
-  const pages = subtractionPages(state.route, state.checkOnly)
-  const page =
-    pages[pages.indexOf(state.page) + (action.type === 'next' ? 1 : -1)]
-  return page ? { ...state, page } : state
+  switch (action.type) {
+    case 'jump':
+      if (
+        (!state.route && !state.checkOnly) ||
+        !subtractionPages(state).includes(action.page)
+      )
+        return state
+      return {
+        ...state,
+        page: action.page,
+        answerShown: action.page === state.page ? state.answerShown : false,
+      }
+    case 'restart':
+      return { ...initialSubtractionProgress }
+    case 'choose':
+      return state.page === 'choose'
+        ? { ...initialSubtractionProgress, route: action.route }
+        : state
+    case 'reveal':
+      return state.page === 'count' || state.page === 'check'
+        ? { ...state, answerShown: true }
+        : state
+    case 'app-status':
+      return state.page === 'app'
+        ? { ...state, appComplete: action.complete }
+        : state
+    case 'review':
+      return state.page === 'explain'
+        ? {
+            ...state,
+            page: state.route ? 'prepare' : 'choose',
+            checkOnly: false,
+            answerShown: false,
+            appComplete: false,
+          }
+        : state
+    case 'next':
+    case 'back': {
+      if (action.type === 'next' && !canAdvanceSubtraction(state)) return state
+      const pages = subtractionPages(state)
+      const page =
+        pages[pages.indexOf(state.page) + (action.type === 'next' ? 1 : -1)]
+      // 戻ってもう一度数えるときも、答えは確認するまで見せない。
+      return page ? { ...state, page, answerShown: false } : state
+    }
+  }
 }
-export function subtractionStorageKey(pathname: string, a: number, b: number) {
-  return `subtraction-flow:v1:${pathname}:${a}-${b}`
-}
-function parse(raw: string | null) {
+
+export function restoreSubtractionProgress(
+  raw: string | null,
+): SubtractionProgress {
   try {
-    const saved = JSON.parse(
-      raw ?? 'null',
-    ) as Partial<SubtractionProgress> | null
-    const checkOnly = saved?.checkOnly === true
+    const saved = JSON.parse(raw ?? 'null') as SubtractionProgress | null
     if (
       saved &&
       (saved.route === null ||
         saved.route === 'physical' ||
         saved.route === 'app') &&
-      saved.page &&
-      subtractionPages(saved.route, checkOnly).includes(saved.page)
-    )
+      typeof saved.checkOnly === 'boolean' &&
+      subtractionPages(saved).includes(saved.page)
+    ) {
       return {
+        ...initialSubtractionProgress,
         route: saved.route,
+        checkOnly: saved.checkOnly,
         page: saved.page,
-        appComplete: false,
-        checkOnly,
       }
+    }
   } catch {
-    /* 保存内容が壊れていたら最初から始める。 */
+    /* 壊れた保存内容は使わず、最初から始める。 */
   }
-  return null
+  return { ...initialSubtractionProgress }
 }
-export function restoreSubtractionProgress(
-  raw: string | null,
-): SubtractionProgress {
-  const saved = parse(raw)
-  return saved && saved.page !== 'checkAnswer'
-    ? saved
-    : { ...initialSubtractionProgress }
-}
+
 export function subtractionFlowStatus(raw: string | null): FlowStatus {
-  const saved = parse(raw)
-  return !saved || saved.page === 'read'
-    ? 'start'
-    : saved.page === 'checkAnswer'
-      ? 'finished'
-      : 'middle'
-}
-// 引く数を変え、0〜10の範囲で必ず元とは違う問題を出す。
-export function subtractionCheck(a: number, b: number): [number, number] {
-  if (a === 0) return [1, 0]
-  return [a, b < a ? b + 1 : b - 1]
+  return restoreSubtractionProgress(raw).page === 'choose' ? 'start' : 'middle'
 }

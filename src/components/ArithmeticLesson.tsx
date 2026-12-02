@@ -6,11 +6,9 @@ import styles from './TeachingScript.module.css'
 import { LessonVisual } from './LessonVisual'
 import { AdditionFlow, CounterGroups } from './AdditionFlow'
 import { additionFlowStatus, additionStorageKey } from './additionFlowState'
-import { SubtractionFlow, SubtractionCounters } from './SubtractionFlow'
-import {
-  subtractionFlowStatus,
-  subtractionStorageKey,
-} from './subtractionFlowState'
+import { SubtractionFlow, subtractionStorageKey } from './SubtractionFlow'
+import { SubtractionTake } from './SubtractionTake'
+import { subtractionFlowStatus } from './subtractionFlowState'
 
 interface Props {
   mode: ArithmeticMode
@@ -50,6 +48,8 @@ export function ArithmeticLesson({
         Number(normalized[1]),
       ]
       arithmetic(mode, ...next)
+      if (subtractionFlow && next[0] > 10)
+        throw new Error('最初の数は0〜10にしてください。')
       if (next[0] !== a || next[1] !== b) setValues(next)
       setDraft(next.map(String))
       setError('')
@@ -240,22 +240,21 @@ export function ArithmeticLesson({
         ) : undefined
       }
       flowStatus={
-        subtractionFlow
+        pagedFlow
           ? () =>
-              subtractionFlowStatus(
-                sessionStorage.getItem(
-                  subtractionStorageKey(location.pathname, a, b),
-                ),
-              )
-          : additionFlow
-            ? () =>
-                additionFlowStatus(
-                  sessionStorage.getItem(
-                    additionStorageKey(location.pathname, a, b),
-                  ),
-                  carry,
-                )
-            : undefined
+              subtractionFlow
+                ? subtractionFlowStatus(
+                    sessionStorage.getItem(
+                      subtractionStorageKey(location.pathname, a, b),
+                    ),
+                  )
+                : additionFlowStatus(
+                    sessionStorage.getItem(
+                      additionStorageKey(location.pathname, a, b),
+                    ),
+                    carry,
+                  )
+          : undefined
       }
       editor={renderEditor()}
       // たし算・引き算（ページを分けた台本）では、「わかる」で、たしかめの問題から始められる
@@ -270,7 +269,7 @@ export function ArithmeticLesson({
       }}
       picture={
         subtractionFlow ? (
-          <SubtractionCounters a={a} />
+          <SubtractionTake a={a} b={0} compact />
         ) : additionFlow ? (
           <CounterGroups a={a} b={b} />
         ) : undefined
@@ -287,19 +286,23 @@ export function ArithmeticLesson({
         materials: [
           `おはじきやブロックを${isSubtract ? a : mode === 'times' ? a * b : a + b}こ（アプリのおはじきを使うときは、いりません）`,
         ],
-        steps: pagedFlow
+        steps: subtractionFlow
           ? [
-              '問題を読む',
-              subtractionFlow
-                ? '引く数だけ取り、残りを数える'
-                : carry
-                  ? '10のまとまりを作る'
-                  : 'おはじきを合わせる',
-              '答えを確かめる',
-              '考え方を話してもらう',
-              'ひとりで解く',
+              '問題を出して反応を見る',
+              'おはじきを並べる',
+              '引く数だけ取り除く',
+              '残りを数えて答えを確認する',
+              '考え方を確認する',
             ]
-          : ['問題を読む', 'おはじきを動かして考える', '答えを確かめる'],
+          : pagedFlow
+            ? [
+                '問題を読む',
+                carry ? '10のまとまりを作る' : 'おはじきを合わせる',
+                '答えを確かめる',
+                '考え方を話してもらう',
+                'ひとりで解く',
+              ]
+            : ['問題を読む', 'おはじきを動かして考える', '答えを確かめる'],
         point:
           mode === 'carry'
             ? `まず${a}を10にします。${b}を${10 - a}と${b - (10 - a)}に分けると考えやすくなります。`

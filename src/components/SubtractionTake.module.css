@@ -1,0 +1,74 @@
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  overflow: visible;
+}
+.plate {
+  fill: var(--plate-bg, var(--color-soft));
+}
+.bead {
+  fill: var(--color-bead-a);
+}
+.label {
+  fill: var(--color-muted);
+  font: 700 14px sans-serif;
+  text-anchor: middle;
+}
+.transport {
+  animation: take 5.5s ease-in-out infinite;
+}
+.hand {
+  animation: hand 5.5s ease-in-out infinite;
+}
+@keyframes take {
+  0%,
+  22% {
+    transform: translate(0, 0);
+  }
+  42% {
+    transform: translate(110px, -22px);
+  }
+  62%,
+  90% {
+    transform: translate(220px, 0);
+    opacity: 1;
+  }
+  95% {
+    transform: translate(220px, 0);
+    opacity: 0;
+  }
+  96% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+@keyframes hand {
+  0%,
+  5% {
+    opacity: 0;
+  }
+  16%,
+  64% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transport {
+    animation: none;
+    transform: translate(220px, 0);
+  }
+  .hand {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -42,7 +42,14 @@ test('all published units navigate directly to preparation and old unit URLs sti
           assert.equal(router.state.location.pathname, target)
           assert.equal(router.state.errors, null)
           const html = renderToString(createElement(RouterProvider, { router }))
-          assert.ok(html.includes('この学習でやること'), unit.name)
+          assert.ok(
+            html.includes(
+              id === 'subtraction-within-10'
+                ? 'おはじきで引き算をまなぼう'
+                : 'この学習でやること',
+            ),
+            unit.name,
+          )
           assert.ok(html.includes('はじめる'), unit.name)
           assert.ok(!html.includes('問題をえらんでください'), unit.name)
           assert.ok(
