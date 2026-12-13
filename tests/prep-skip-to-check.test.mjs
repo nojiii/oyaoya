@@ -10,17 +10,17 @@ import {
   within,
 } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { ArithmeticLesson } from '../src/components/ArithmeticLesson.tsx'
-import { CountingLesson } from '../src/components/CountingLesson.tsx'
+import { ArithmeticLesson } from '../src/components/lessons/ArithmeticLesson.tsx'
+import { CountingLesson } from '../src/components/lessons/CountingLesson.tsx'
 import Sample from '../src/problems/sample/index.tsx'
 import {
   additionCheck,
   additionStorageKey,
-} from '../src/components/additionFlowState.ts'
+} from '../src/components/lessons/additionFlowState.ts'
 import {
   subtractionCheck,
   subtractionStorageKey,
-} from '../src/components/SubtractionFlow.tsx'
+} from '../src/components/lessons/SubtractionFlow.tsx'
 import { stub } from './domStubs.mjs'
 
 function renderLesson(props, component = ArithmeticLesson) {

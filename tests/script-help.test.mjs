@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { TeachingScript } from '../src/components/TeachingScript.tsx'
+import { TeachingScript } from '../src/components/script/TeachingScript.tsx'
 import { stub } from './domStubs.mjs'
 
 // 台本を開いたところから描く。使い方のページは出さない

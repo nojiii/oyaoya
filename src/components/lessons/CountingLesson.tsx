@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocation } from 'react-router'
-import { TeachingScript } from './TeachingScript'
+import { TeachingScript } from '../script/TeachingScript'
 import { CountingFlow, CountingLine } from './CountingFlow'
 import {
   countingFlowStatus,

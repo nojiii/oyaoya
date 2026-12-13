@@ -3,7 +3,7 @@ import { test, vi } from 'vitest'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { VisualPlayground } from '../src/components/VisualPlayground.tsx'
+import { VisualPlayground } from '../src/components/counters/VisualPlayground.tsx'
 import {
   stub,
   stubAnimations,

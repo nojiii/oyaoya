@@ -6,13 +6,13 @@ import {
   type ReactNode,
 } from 'react'
 import { useLocation } from 'react-router'
-import { TeachingPoints } from './TeachingPoints'
-import { LessonSlides, type LessonSlide } from './LessonSlides'
-import { VisualPlayground } from './VisualPlayground'
-import { useScriptControls } from './scriptControls'
+import { TeachingPoints } from '../script/TeachingPoints'
+import { LessonSlides, type LessonSlide } from '../script/LessonSlides'
+import { VisualPlayground } from '../counters/VisualPlayground'
+import { useScriptControls } from '../script/scriptControls'
 import { SubtractionTake } from './SubtractionTake'
-import { Oyajii } from './Oyajii'
-import { SpeakingIcon } from './SpeakingIcon'
+import { Oyajii } from '../Oyajii'
+import { SpeakingIcon } from '../script/SpeakingIcon'
 import {
   subtractionPages,
   advanceSubtraction,
@@ -20,7 +20,7 @@ import {
   canAdvanceSubtraction,
   checkOnlySubtractionProgress,
 } from './subtractionFlowState'
-import shared from './AdditionFlow.module.css'
+import shared from '../script/flow.module.css'
 import styles from './SubtractionLesson.module.css'
 
 export function subtractionStorageKey(path: string, a: number, b: number) {

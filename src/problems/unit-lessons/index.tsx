@@ -1,6 +1,6 @@
 import { units, type UnitId } from './units'
-import { ArithmeticLesson } from '../../components/ArithmeticLesson'
-import { CountingLesson } from '../../components/CountingLesson'
+import { ArithmeticLesson } from '../../components/lessons/ArithmeticLesson'
+import { CountingLesson } from '../../components/lessons/CountingLesson'
 
 // units.ts の単元から、問題（タイトルと画面）を作る
 export function lesson(id: UnitId) {

@@ -12,12 +12,13 @@ test('counting renders every page, lets the parent pick 1 to 10 and follows one 
     setItem: (key, value) => storage.set(key, String(value)),
   }
   try {
-    const { CountingFlow } = await import('../src/components/CountingFlow.tsx')
+    const { CountingFlow } =
+      await import('../src/components/lessons/CountingFlow.tsx')
     const { loadProblem } = await import('../src/pages/loaders.ts')
     const { default: ProblemDetail } =
       await import('../src/pages/ProblemDetail.tsx')
     const { countingPages, restoreCountingProgress, countingFlowStatus } =
-      await import('../src/components/countingFlowState.ts')
+      await import('../src/components/lessons/countingFlowState.ts')
     const restoreCountingPage = (raw, n) => restoreCountingProgress(raw, n).page
     const path = '/problems/counting'
     const render = (element) => {
@@ -203,7 +204,7 @@ test('counting can start at the check pages and go back to the explanation', asy
     reviewCounting,
     restoreCountingProgress,
     countingFlowStatus,
-  } = await import('../src/components/countingFlowState.ts')
+  } = await import('../src/components/lessons/countingFlowState.ts')
   assert.deepEqual(countingPagesOf(true), ['recount', 'give'])
   assert.deepEqual(countingPagesOf(false), countingPages)
   // たしかめの2ページだけを行き来する
@@ -238,8 +239,10 @@ test('counting can start at the check pages and go back to the explanation', asy
   )
 
   // 「わかる」で始めたときの、たしかめのページの文。まだ数えていないので、「こんどは」とは言わない
-  const { CountingFlow } = await import('../src/components/CountingFlow.tsx')
-  const { ScriptControls } = await import('../src/components/scriptControls.ts')
+  const { CountingFlow } =
+    await import('../src/components/lessons/CountingFlow.tsx')
+  const { ScriptControls } =
+    await import('../src/components/script/scriptControls.ts')
   const path = '/problems/counting'
   const router = createMemoryRouter(
     [

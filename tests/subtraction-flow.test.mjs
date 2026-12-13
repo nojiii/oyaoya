@@ -1,7 +1,7 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { arithmetic } from '../src/problems/arithmetic.ts'
-import { subtractionCheck } from '../src/components/SubtractionFlow.tsx'
+import { subtractionCheck } from '../src/components/lessons/SubtractionFlow.tsx'
 
 test('all subtraction pairs and follow-up problems stay within ten, including zero', () => {
   for (let a = 0; a <= 10; a++) {

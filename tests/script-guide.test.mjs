@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import { createElement, useState } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { TeachingScript } from '../src/components/TeachingScript.tsx'
-import { LessonSlides } from '../src/components/LessonSlides.tsx'
+import { TeachingScript } from '../src/components/script/TeachingScript.tsx'
+import { LessonSlides } from '../src/components/script/LessonSlides.tsx'
 import {
   stub,
   stubAnimations,

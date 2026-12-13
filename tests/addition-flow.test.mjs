@@ -13,7 +13,7 @@ test('addition routes meet at the answer, go back along their own route and move
     restoreAdditionProgress,
     additionFlowStatus,
     additionCheck,
-  } = await import('../src/components/additionFlowState.ts')
+  } = await import('../src/components/lessons/additionFlowState.ts')
   let physical = act(initial, { type: 'next' })
   assert.equal(physical.page, 'choose')
   assert.deepEqual(
@@ -166,9 +166,9 @@ test('both addition routes render all steps with matching progress, counter reus
       AdditionCheck,
       AdditionCheckAnswer,
       AdditionEquation,
-    } = await import('../src/components/AdditionFlow.tsx')
+    } = await import('../src/components/lessons/AdditionFlow.tsx')
     const { additionPages, additionCheck } =
-      await import('../src/components/additionFlowState.ts')
+      await import('../src/components/lessons/additionFlowState.ts')
     const path = '/problems/addition-within-10'
     const render = (a, b) => {
       const router = createMemoryRouter(
@@ -398,7 +398,7 @@ test('carrying addition follows the making-ten pages on each route', async () =>
     carryCheck,
     restoreAdditionProgress,
     additionFlowStatus,
-  } = await import('../src/components/additionFlowState.ts')
+  } = await import('../src/components/lessons/additionFlowState.ts')
   const { arithmetic } = await import('../src/problems/arithmetic.ts')
   const act = (state, action) => advanceAddition(state, action, true)
   assert.deepEqual(additionPages('app', true), [
@@ -500,7 +500,7 @@ test('carrying addition renders the making-ten pages and answers', async () => {
   }
   try {
     const { AdditionFlow, AdditionAnswer, AdditionCheck, AdditionCheckAnswer } =
-      await import('../src/components/AdditionFlow.tsx')
+      await import('../src/components/lessons/AdditionFlow.tsx')
     const path = '/problems/addition-making-ten'
     const textOf = (html) =>
       html.replace(/<!-- -->/g, '').replace(/<[^>]*>/g, '')
@@ -652,7 +652,7 @@ test('the check-only start skips to the check problem and can go back to the exp
     canAdvanceAddition,
     restoreAdditionProgress,
     additionFlowStatus,
-  } = await import('../src/components/additionFlowState.ts')
+  } = await import('../src/components/lessons/additionFlowState.ts')
   for (const carry of [false, true]) {
     const act = (state, action) => advanceAddition(state, action, carry)
     assert.deepEqual(additionPages(null, carry, true), ['check', 'checkAnswer'])
