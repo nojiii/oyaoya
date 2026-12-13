@@ -84,8 +84,9 @@ export function LessonSlides({
       ?.focus({ preventScroll: true })
   }, [activeId])
   const sliding = useRef(false)
-  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない（送ると同時に方法を選ばないように）
-  const swipedAt = useRef(0)
+  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない（送ると同時に方法を選ばないように）。
+  // まだスワイプしていない間は、どのクリックも届ける（0 にすると、ページを開いてから0.4秒の間のクリックが届かない）
+  const swipedAt = useRef(-Infinity)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
   // ページを送る動きの間（指を離してから、送り終えるまで）
