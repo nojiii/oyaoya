@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { createElement, StrictMode } from 'react'
 import { act, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { TeachingScript } from '../src/components/TeachingScript.tsx'
+import { TeachingScript } from '../src/components/script/TeachingScript.tsx'
 import './domStubs.mjs'
 
 // 台本を開いたまま、ブラウザの戻るで単元一覧へ戻り、同じ単元をもう一度開く

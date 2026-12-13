@@ -6,7 +6,7 @@ import {
   subtractionPages,
   canAdvanceSubtraction,
   checkOnlySubtractionProgress,
-} from '../src/components/subtractionFlowState.ts'
+} from '../src/components/lessons/subtractionFlowState.ts'
 
 function reading(route = 'physical') {
   const selected = act(restoreSubtractionProgress(null), {

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { ArithmeticLesson } from '../src/components/ArithmeticLesson.tsx'
+import { ArithmeticLesson } from '../src/components/lessons/ArithmeticLesson.tsx'
 import { stub } from './domStubs.mjs'
 
 // 10までのたし算（3 ＋ 4）の準備の画面を描く

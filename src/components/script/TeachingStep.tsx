@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Oyajii } from './Oyajii'
+import { Oyajii } from '../Oyajii'
 import { SpeakingIcon } from './SpeakingIcon'
 import { TeachingPoints } from './TeachingPoints'
 import styles from './TeachingScript.module.css'

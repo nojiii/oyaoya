@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import styles from './AdditionFlow.module.css'
+import styles from './flow.module.css'
 import scriptStyles from './TeachingScript.module.css'
 import { SpeakingIcon } from './SpeakingIcon'
 

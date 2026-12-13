@@ -7,7 +7,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 // ページを分けない台本の声かけのカードでも、教え方のポイントはセリフの上に、開いた状態で置く。
 // セリフのないカードでは、たたまずに本文として出す
 test('a speech card shows its teaching points open, above the speech', async () => {
-  const { TeachingStep } = await import('../src/components/TeachingStep.tsx')
+  const { TeachingStep } =
+    await import('../src/components/script/TeachingStep.tsx')
   const html = renderToString(
     createElement(TeachingStep, {
       step: {

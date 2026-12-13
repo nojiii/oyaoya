@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
-import { counterGroups, type CounterProblem } from './counterModel'
+import { counterGroups, type CounterProblem } from '../counters/counterModel'
 import styles from './LessonVisual.module.css'
-import { VisualPlayground } from './VisualPlayground'
+import { VisualPlayground } from '../counters/VisualPlayground'
 
 function Beads({ problem, step }: { problem: CounterProblem; step: number }) {
   const groups = counterGroups(problem, step)

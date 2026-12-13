@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useReducer, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
-import { TeachingPoints } from './TeachingPoints'
-import { SpokenWords } from './SpokenWords'
-import { LessonSlides, type LessonSlide } from './LessonSlides'
-import { ContinueToCheck } from './ContinueToCheck'
-import { CONTINUE_TO_CHECK_TITLE } from './continueToCheckWords'
-import { Oyajii } from './Oyajii'
-import { useScriptControls } from './scriptControls'
-import { ReviewButton } from './ReviewButton'
-import { VisualPlayground } from './VisualPlayground'
+import { TeachingPoints } from '../script/TeachingPoints'
+import { SpokenWords } from '../script/SpokenWords'
+import { LessonSlides, type LessonSlide } from '../script/LessonSlides'
+import { ContinueToCheck } from '../script/ContinueToCheck'
+import { CONTINUE_TO_CHECK_TITLE } from '../script/continueToCheckWords'
+import { Oyajii } from '../Oyajii'
+import { useScriptControls } from '../script/scriptControls'
+import { ReviewButton } from '../script/ReviewButton'
+import { VisualPlayground } from '../counters/VisualPlayground'
 import {
   additionCheck,
   additionPages,
@@ -23,7 +23,7 @@ import {
   type AdditionProgress,
   type AdditionRoute,
 } from './additionFlowState'
-import styles from './AdditionFlow.module.css'
+import styles from '../script/flow.module.css'
 
 // 2つに分けたおはじき。台本のステージと、準備の画面の図に使う
 export function CounterGroups({ a, b }: { a: number; b: number }) {
