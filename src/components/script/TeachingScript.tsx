@@ -469,8 +469,9 @@ export function TeachingScript({
   const carousel = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const sliding = useRef(false)
-  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない
-  const swipedAt = useRef(0)
+  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない。
+  // まだスワイプしていない間は、どのクリックも届ける（0 にすると、ページを開いてから0.4秒の間のクリックが届かない）
+  const swipedAt = useRef(-Infinity)
   const gesture = useRef<{
     id: number
     x: number
