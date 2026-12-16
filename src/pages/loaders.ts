@@ -14,6 +14,7 @@ export interface PageLink {
 // tag の index は、TAGS の中での順番
 export interface GroupLink extends PageLink {
   count: number
+  hasChildren: boolean
   tag?: { name: string; index: number }
 }
 
@@ -39,6 +40,7 @@ function groupLinks(groups: Group[], parentUrl: string): GroupLink[] {
         ? `/problems/${group.problems[0]}`
         : `${parentUrl}/${group.slug}`,
     count: countProblems(group),
+    hasChildren: (group.children?.length ?? 0) > 0,
     tag: group.tag && { name: group.tag, index: TAGS.indexOf(group.tag) },
   }))
 }
