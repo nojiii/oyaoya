@@ -308,6 +308,72 @@ main:has([data-script-running]) .page-title {
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
+.grade-picker {
+  position: relative;
+  margin-top: 1rem;
+}
+.grade-split-button {
+  display: flex;
+  align-items: stretch;
+  min-height: 72px;
+  overflow: hidden;
+  border: none;
+  border-radius: 16px;
+  background: var(--color-soft);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.grade-split-button::-webkit-details-marker {
+  display: none;
+}
+.grade-split-label {
+  display: grid;
+  flex: 1;
+  place-items: center start;
+  padding: 0 1.25rem;
+}
+.grade-split-arrow {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  background: var(--color-soft);
+  font-size: 32px;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.grade-picker[open] .grade-split-arrow {
+  transform: rotate(180deg);
+}
+.grade-split-button:focus-visible,
+.grade-option:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.grade-options {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  border: 2px solid var(--color-text);
+  border-radius: 16px;
+  background: var(--color-bg);
+  list-style: none;
+  animation: rise 0.15s ease-out;
+}
+.grade-option {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: var(--color-text);
+  font-size: 19px;
+  font-weight: 700;
+}
+.grade-option:hover {
+  background: var(--color-soft);
+  text-decoration: none;
+}
 /* ホームの「教えるときの約束」。行と同じ面の色にそろえ、番号だけ橙にする */
 .home-rules {
   margin-top: 2.5rem;
