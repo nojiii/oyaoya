@@ -36,6 +36,29 @@ export default function Home() {
         <h1 className="home-lead">教えたい内容を選びましょう</h1>
         {groups.length === 0 && <p className="status">教材は準備中です。</p>}
         <ul className="rows">
+          <li>
+            <ItemLink className="row" to="/photo-quiz" empty={false}>
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                className="accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10h7l3-4h8l3 4h7v20H4z" />
+                <circle cx="18" cy="20" r="6" />
+              </svg>
+              <span className="row-text">
+                <span className="item-name">しゃしんクイズ</span>
+                <span className="row-sub">身近なものから、親子で3問</span>
+              </span>
+              <RowArrow />
+            </ItemLink>
+          </li>
           {groups.map((group, i) => (
             <li key={group.url} style={{ animationDelay: `${i * 60}ms` }}>
               <ItemLink
