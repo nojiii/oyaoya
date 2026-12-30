@@ -1,8 +1,7 @@
-import { useLoaderData } from 'react-router'
+import { Link, useLoaderData } from 'react-router'
 import { Oyajii } from '../components/Oyajii'
 import { ItemLink } from './ItemLink'
 import { RowArrow } from './RowArrow'
-import { TagPicture } from './TagPicture'
 import type { loadHome } from './loaders'
 
 // 親が教えるときに、やってはいけないこと
@@ -35,6 +34,7 @@ export default function Home() {
       <section className="home-start">
         <h1 className="home-lead">教えたい内容を選びましょう</h1>
         {groups.length === 0 && <p className="status">教材は準備中です。</p>}
+        {/* 写真クイズは学年に関係なく遊べるので、学年を選ぶボタンの上に置く */}
         <ul className="rows">
           <li>
             <ItemLink className="row" to="/photo-quiz" empty={false}>
@@ -59,27 +59,8 @@ export default function Home() {
               <RowArrow />
             </ItemLink>
           </li>
-          {groups.map((group, i) => (
-            <li key={group.url} style={{ animationDelay: `${i * 60}ms` }}>
-              <ItemLink
-                className="row"
-                to={group.url}
-                empty={group.count === 0}
-              >
-                {group.tag && group.count > 0 && (
-                  <TagPicture index={group.tag.index} />
-                )}
-                <span className="row-text">
-                  <span className="item-name">{group.name}</span>
-                  {group.count === 0 && (
-                    <span className="row-sub">じゅんび中</span>
-                  )}
-                </span>
-                <RowArrow />
-              </ItemLink>
-            </li>
-          ))}
         </ul>
+        {groups.length > 0 && <GradePicker groups={groups} />}
       </section>
 
       {/* 親が教えるときに守ること */}
@@ -103,5 +84,31 @@ export default function Home() {
         </ol>
       </section>
     </>
+  )
+}
+
+function GradePicker({
+  groups,
+}: {
+  groups: ReturnType<typeof loadHome>['groups']
+}) {
+  return (
+    <details className="grade-picker">
+      <summary className="grade-split-button">
+        <span className="grade-split-label">学年を選ぶ</span>
+        <span className="grade-split-arrow" aria-hidden="true">
+          ⌄
+        </span>
+      </summary>
+      <ul className="grade-options" role="list">
+        {groups.map((group) => (
+          <li key={group.url}>
+            <Link className="grade-option" to={group.url} viewTransition>
+              {group.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }

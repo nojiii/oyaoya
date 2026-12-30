@@ -84,7 +84,7 @@
 .speechRow {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 20px;
 }
 .face {
   flex: none;
@@ -97,10 +97,11 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  padding: 14px;
-  border-radius: 16px;
-  background: #fff8ee;
-  color: var(--color-text);
+  padding: 16px 18px;
+  border: 3px solid var(--teach-text);
+  border-radius: 24px;
+  background: var(--teach-bg);
+  color: var(--teach-text);
   font-size: 21px;
   font-weight: 700;
   line-height: 1.65;
@@ -109,10 +110,15 @@
 .bubble::before {
   content: '';
   position: absolute;
-  top: 19px;
-  left: -7px;
-  border-block: 6px solid transparent;
-  border-right: 8px solid #fff8ee;
+  top: 22px;
+  left: -12px;
+  width: 20px;
+  height: 20px;
+  border-bottom: 3px solid var(--teach-text);
+  border-left: 3px solid var(--teach-text);
+  border-bottom-left-radius: 3px;
+  background: var(--teach-bg);
+  transform: rotate(45deg);
 }
 .wait {
   display: flex;
@@ -198,7 +204,7 @@
     font-size: 19px;
   }
   .speechRow {
-    gap: 8px;
+    gap: 18px;
   }
   .face {
     width: 34px;
