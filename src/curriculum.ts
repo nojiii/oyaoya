@@ -36,6 +36,14 @@ function unit(
 // 一番上の段は学年で、その下に教科・単元を置く
 export const curriculum: Group[] = [
   {
+    slug: 'kindergarten',
+    name: '幼稚園生',
+    children: [
+      { slug: 'language', name: 'ことば' },
+      { slug: 'math', name: 'かず' },
+    ],
+  },
+  {
     slug: 'grade-1',
     name: '小学1年生',
     children: [
