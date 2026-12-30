@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { TeachingScript } from '../src/components/TeachingScript.tsx'
+import { TeachingScript } from '../src/components/script/TeachingScript.tsx'
 import { stubAnimations, stubPointerCapture, stubSize } from './domStubs.mjs'
 
 // 声かけを1ページずつ出す台本（flow を使わない台本）を、台本を開いた状態で描く。

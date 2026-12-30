@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import styles from './ScriptCurtain.module.css'
-import { Oyajii } from './Oyajii'
+import { Oyajii } from '../Oyajii'
 
 // 準備の画面と台本を行き来するときの幕。
 // start：押したボタンから橙が広がって画面を覆い、おやじいが「はじめましょう」と出てから台本が現れる。

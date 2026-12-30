@@ -10,7 +10,7 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import { ArithmeticLesson } from '../src/components/ArithmeticLesson.tsx'
+import { ArithmeticLesson } from '../src/components/lessons/ArithmeticLesson.tsx'
 import { stub } from './domStubs.mjs'
 
 const active = () => document.querySelector('[data-slide][data-active="true"]')

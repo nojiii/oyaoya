@@ -1,4 +1,4 @@
-import type { FlowStatus } from './TeachingScript'
+import type { FlowStatus } from '../script/TeachingScript'
 
 // answer のあとの recount・give が「たしかめ」。
 // その前の more は、ほめてから、たしかめに進むか、ここで終わるかを決めるページ（ContinueToCheck）

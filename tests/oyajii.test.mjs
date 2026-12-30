@@ -6,7 +6,8 @@ import { renderToString } from 'react-dom/server'
 
 // 声かけのカードでは、セリフの見出しの前に、おやじいを飾りとして置く（読み上げない）
 test('a speech card shows Oyajii before its heading, hidden from screen readers', async () => {
-  const { TeachingStep } = await import('../src/components/TeachingStep.tsx')
+  const { TeachingStep } =
+    await import('../src/components/script/TeachingStep.tsx')
   const html = renderToString(
     createElement(TeachingStep, { step: { say: 'いくつあるかな？' } }),
   )

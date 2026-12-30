@@ -2,7 +2,7 @@ import { TeachingPoints } from './TeachingPoints'
 import { SpokenWords } from './SpokenWords'
 import { CONTINUE_TO_CHECK_WORDS } from './continueToCheckWords'
 import { useScriptControls } from './scriptControls'
-import styles from './AdditionFlow.module.css'
+import styles from './flow.module.css'
 
 // 本編の答えのページのあと、たしかめの前に置くページの本文。がんばったことをほめてから、たしかめに進むか、ここで終わるかを決める。
 // たしかめに進むときは、ほかのページと同じくスワイプ（「次」）で進み、やめるときは「ここで終わる」で準備の画面へ戻る。

@@ -58,7 +58,7 @@
   background: var(--teach-stage);
 }
 
-/* 図の並びは、ステージの中と同じにする（AdditionFlow.module.css の .stage） */
+/* 図の並びは、ステージの中と同じにする（flow.module.css の .stage） */
 .content {
   display: grid;
   place-items: center;

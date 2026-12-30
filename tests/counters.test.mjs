@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {
   counterGroups,
   counterProgress,
-} from '../src/components/counterModel.ts'
-import { counterPrompt } from '../src/components/counterPrompt.ts'
+} from '../src/components/counters/counterModel.ts'
+import { counterPrompt } from '../src/components/counters/counterPrompt.ts'
 
 test('carrying preserves every bead while splitting and making ten', () => {
   for (let a = 1; a <= 9; a++)

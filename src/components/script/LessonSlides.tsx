@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import styles from './TeachingScript.module.css'
-import flowStyles from './AdditionFlow.module.css'
-import { Oyajii } from './Oyajii'
+import flowStyles from './flow.module.css'
+import { Oyajii } from '../Oyajii'
 import { ScriptGuideSlide } from './ScriptGuide'
 import { GUIDE_TITLE, useScriptGuide } from './scriptGuideState'
 import { NextPageButton, PageEdges } from './ScriptPaging'
@@ -84,13 +84,14 @@ export function LessonSlides({
       ?.focus({ preventScroll: true })
   }, [activeId])
   const sliding = useRef(false)
-  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない（送ると同時に方法を選ばないように）
-  const swipedAt = useRef(0)
+  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない（送ると同時に方法を選ばないように）。
+  // まだスワイプしていない間は、どのクリックも届ける（0 にすると、ページを開いてから0.4秒の間のクリックが届かない）
+  const swipedAt = useRef(-Infinity)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
   // ページを送る動きの間（指を離してから、送り終えるまで）
   const [navigating, setNavigating] = useState(false)
-  // 横に送っている間の、台本の枠の高さ。隣のページは今のページに重ねて置いている（AdditionFlow.module.css）ので、
+  // 横に送っている間の、台本の枠の高さ。隣のページは今のページに重ねて置いている（flow.module.css）ので、
   // 枠が今のページの高さのままだと、長い隣のページは下が切れて見え、送り終えた瞬間に伸びる。
   // 送っている間だけ、前後のページの高い方まで枠を広げておく
   const [reach, setReach] = useState<number | null>(null)

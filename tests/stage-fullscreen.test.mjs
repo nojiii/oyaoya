@@ -3,7 +3,7 @@ import { test, vi } from 'vitest'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { LessonSlides } from '../src/components/LessonSlides.tsx'
+import { LessonSlides } from '../src/components/script/LessonSlides.tsx'
 import './domStubs.mjs'
 
 // 図のあるページ・全画面を置かないページ・図のないページ、の3ページの台本を、最初のページから開く

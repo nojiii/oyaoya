@@ -1,4 +1,4 @@
-import type { FlowStatus } from './TeachingScript'
+import type { FlowStatus } from '../script/TeachingScript'
 
 export type AdditionRoute = 'physical' | 'app'
 export type AdditionPage =

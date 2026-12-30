@@ -6,21 +6,24 @@ import { useLocation } from 'react-router'
 import {
   TeachingScript,
   type FlowStatus,
-} from '../../components/TeachingScript'
-import { LessonSlides, type LessonSlide } from '../../components/LessonSlides'
+} from '../../components/script/TeachingScript'
+import {
+  LessonSlides,
+  type LessonSlide,
+} from '../../components/script/LessonSlides'
 import { Oyajii } from '../../components/Oyajii'
-import { SpokenWords } from '../../components/SpokenWords'
-import { TeachingPoints } from '../../components/TeachingPoints'
-import { useScriptControls } from '../../components/scriptControls'
-import { ReviewButton } from '../../components/ReviewButton'
-import { ContinueToCheck } from '../../components/ContinueToCheck'
+import { SpokenWords } from '../../components/script/SpokenWords'
+import { TeachingPoints } from '../../components/script/TeachingPoints'
+import { useScriptControls } from '../../components/script/scriptControls'
+import { ReviewButton } from '../../components/script/ReviewButton'
+import { ContinueToCheck } from '../../components/script/ContinueToCheck'
 import {
   CONTINUE_TO_CHECK_TITLE,
   CONTINUE_TO_CHECK_WORDS,
-} from '../../components/continueToCheckWords'
+} from '../../components/script/continueToCheckWords'
 // 台本の部品（セリフ・式・方法の選択・終わる など）は、ほかの台本と同じ見た目を使う
-import flowStyles from '../../components/AdditionFlow.module.css'
-import choiceStyles from '../../components/CountingLesson.module.css'
+import flowStyles from '../../components/script/flow.module.css'
+import choiceStyles from '../../components/lessons/CountingLesson.module.css'
 import styles from './sample.module.css'
 
 export const title = '見本：台本の書き方'

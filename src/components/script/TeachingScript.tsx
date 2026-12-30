@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useLocation, useLoaderData } from 'react-router'
-import type { loadProblem } from '../pages/loaders'
+import type { loadProblem } from '../../pages/loaders'
 import styles from './TeachingScript.module.css'
-import { CounterDisplay, type CounterProblem } from './CounterDisplay'
-import { Oyajii } from './Oyajii'
+import { CounterDisplay, type CounterProblem } from '../counters/CounterDisplay'
+import { Oyajii } from '../Oyajii'
 import { ScriptGuideSlide } from './ScriptGuide'
 import { GUIDE_TITLE, useScriptGuide } from './scriptGuideState'
 import { NextPageButton, PageEdges } from './ScriptPaging'
@@ -469,8 +469,9 @@ export function TeachingScript({
   const carousel = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const sliding = useRef(false)
-  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない
-  const swipedAt = useRef(0)
+  // 横にスワイプした直後（0.4秒以内）のクリックは、ボタンに届けない。
+  // まだスワイプしていない間は、どのクリックも届ける（0 にすると、ページを開いてから0.4秒の間のクリックが届かない）
+  const swipedAt = useRef(-Infinity)
   const gesture = useRef<{
     id: number
     x: number

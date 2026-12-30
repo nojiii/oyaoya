@@ -1,6 +1,6 @@
 /* 台本の使い方のページ。台本のほかのページと同じ形（ステージ → 見出し → 本文）で、橙の上に白い文字で組む */
 
-/* ステージ。ページを分けた台本のステージ（AdditionFlow.module.css の .stage）と同じ大きさにする */
+/* ステージ。ページを分けた台本のステージ（flow.module.css の .stage）と同じ大きさにする */
 .stage {
   position: relative;
   display: grid;
@@ -130,7 +130,7 @@
   }
 }
 
-/* 見出し。ページを分けた台本の見出し（AdditionFlow.module.css の .title）と同じ大きさ */
+/* 見出し。ページを分けた台本の見出し（flow.module.css の .title）と同じ大きさ */
 .title {
   margin: 0.25rem 0 0;
   font-size: 30px;
