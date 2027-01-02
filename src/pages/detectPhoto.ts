@@ -3,8 +3,10 @@ import '@tensorflow/tfjs-backend-cpu'
 import '@tensorflow/tfjs-backend-webgl'
 import { load } from '@tensorflow-models/coco-ssd'
 
+// 見分けた物のうち、ここにある物だけを候補に出す。
+// 人（person）は、決まった問いがない物に使う問い（あだなをつける、など）が人には向かないので外す。
+// ナイフ（knife）は、刃物を手に取って撮る流れにしないよう外す
 const labels: Record<string, string> = {
-  person: 'ひと',
   bicycle: 'じてんしゃ',
   car: 'くるま',
   motorcycle: 'バイク',
@@ -47,7 +49,6 @@ const labels: Record<string, string> = {
   'wine glass': 'ワイングラス',
   cup: 'コップ',
   fork: 'フォーク',
-  knife: 'ナイフ',
   spoon: 'スプーン',
   bowl: 'おわん',
   banana: 'バナナ',
