@@ -1,0 +1,110 @@
+﻿.quiz {
+  overflow-wrap: anywhere;
+}
+.quiz p {
+  color: var(--color-muted);
+  margin: 10px 0;
+  font-size: 14px;
+}
+.quiz h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.card {
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 0.24s ease-out;
+  }
+}
+.quiz img {
+  display: block;
+  object-fit: contain;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+}
+
+.photo {
+  width: 100%;
+  height: min(34svh, 300px);
+  background: var(--color-soft);
+}
+.small {
+  width: 100%;
+  height: 13svh;
+}
+.primary,
+.secondary,
+.options button {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 14px;
+  text-align: center;
+  border: 0;
+  border-radius: 16px;
+  margin-top: 12px;
+  width: 100%;
+  min-height: 48px;
+  background: var(--color-soft);
+  color: var(--color-text);
+}
+.primary,
+.options button[aria-pressed='true'],
+.prompt {
+  background: var(--teach-bg);
+  color: var(--teach-text);
+}
+.quiz button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.quiz label:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.quiz input[type='text'] {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px;
+  border: 1px solid var(--color-muted);
+  border-radius: 12px;
+}
+.options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.options button {
+  width: auto;
+  margin: 0;
+}
+.prompt {
+  padding: 16px;
+  border-radius: 18px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+.prompt h2 {
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.quiz summary {
+  padding: 10px 0;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.quiz progress {
+  accent-color: var(--color-accent);
+  width: 100%;
+}

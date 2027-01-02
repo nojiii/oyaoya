@@ -3,6 +3,7 @@ import { ErrorPage, Layout, Loading } from './pages/Layout'
 import { loadGroupPage, loadHome, loadProblem } from './pages/loaders'
 import GroupDetail from './pages/GroupDetail'
 import Home from './pages/Home'
+import PhotoQuiz from './pages/PhotoQuiz'
 import ProblemDetail from './pages/ProblemDetail'
 
 const router = createBrowserRouter([
@@ -12,6 +13,11 @@ const router = createBrowserRouter([
     hydrateFallbackElement: <Loading />,
     children: [
       { index: true, loader: () => loadHome(), element: <Home /> },
+      {
+        path: 'photo-quiz',
+        loader: () => ({ crumbs: [] }),
+        element: <PhotoQuiz />,
+      },
       {
         path: 'problems/:problemId',
         loader: ({ params }) => loadProblem(params.problemId!),

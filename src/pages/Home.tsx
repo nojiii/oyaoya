@@ -1,5 +1,7 @@
 import { Link, useLoaderData } from 'react-router'
 import { Oyajii } from '../components/Oyajii'
+import { ItemLink } from './ItemLink'
+import { RowArrow } from './RowArrow'
 import type { loadHome } from './loaders'
 
 // 親が教えるときに、やってはいけないこと
@@ -32,6 +34,32 @@ export default function Home() {
       <section className="home-start">
         <h1 className="home-lead">教えたい内容を選びましょう</h1>
         {groups.length === 0 && <p className="status">教材は準備中です。</p>}
+        {/* 写真クイズは学年に関係なく遊べるので、学年を選ぶボタンの上に置く */}
+        <ul className="rows">
+          <li>
+            <ItemLink className="row" to="/photo-quiz" empty={false}>
+              <svg
+                width="36"
+                height="36"
+                viewBox="0 0 36 36"
+                className="accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10h7l3-4h8l3 4h7v20H4z" />
+                <circle cx="18" cy="20" r="6" />
+              </svg>
+              <span className="row-text">
+                <span className="item-name">しゃしんクイズ</span>
+                <span className="row-sub">身近なものから、親子で3問</span>
+              </span>
+              <RowArrow />
+            </ItemLink>
+          </li>
+        </ul>
         {groups.length > 0 && <GradePicker groups={groups} />}
       </section>
 

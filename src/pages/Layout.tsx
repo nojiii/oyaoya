@@ -85,6 +85,11 @@ export function ErrorPage() {
             ? 'ページが見つかりませんでした。'
             : 'データの読み込みに失敗しました。'}
         </p>
+        {!notFound && (
+          <p className="status">
+            <a href={window.location.href}>このページを再読み込み</a>
+          </p>
+        )}
         <p className="status">
           <Link to="/">ホームへもどる</Link>
         </p>
